@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroLab — Estudio de contenido</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-87.5%20-141.5%20175.0%20175.0%22%3E%3Crect%20x%3D%22-87.5%22%20y%3D%22-141.5%22%20width%3D%22175.0%22%20height%3D%22175.0%22%20rx%3D%2238.5%22%20fill%3D%22%23D62718%22/%3E%3Cg%20stroke%3D%22%23ffffff%22%20fill%3D%22none%22%3E%3Cline%20x1%3D%220.00%22%20y1%3D%220.00%22%20x2%3D%220.00%22%20y2%3D%22-76.00%22%20stroke-width%3D%2212.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%220.00%22%20cy%3D%22-92.00%22%20r%3D%2216.00%22%20fill%3D%22none%22%20stroke-width%3D%2212.5%22/%3E%3Cline%20x1%3D%220.00%22%20y1%3D%220.00%22%20x2%3D%22-37.56%22%20y2%3D%22-48.07%22%20stroke-width%3D%2212.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%22-45.56%22%20cy%3D%22-58.31%22%20r%3D%2213.00%22%20fill%3D%22none%22%20stroke-width%3D%2212.5%22/%3E%3Cline%20x1%3D%220.00%22%20y1%3D%220.00%22%20x2%3D%2237.56%22%20y2%3D%22-48.07%22%20stroke-width%3D%2212.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2245.56%22%20cy%3D%22-58.31%22%20r%3D%2213.00%22%20fill%3D%22none%22%20stroke-width%3D%2212.5%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano y directo, como un estudio chico con nombre y apellido.
+   IDEA: una revista o diario local: titulares serif, columnas, cifras claras.
+   PICTURE: el símbolo de ZeroLab en grande; sus tres nodos son graba, edita, cuenta.
+   COLOUR and TYPE: rojo #D62718 dominante, crema y casi negro; verde ácido solo como chispa. Noto Serif 700 + DM Sans.
+   LAYOUT: bandas a todo el ancho alternando crema, rojo y negro; planes en tres columnas que terminan juntas. */
+:root{color-scheme:light dark;
+  --red:#D62718;--cream:#F6F1E9;--black:#161412;--acid:#C8F031;
+  --bg:light-dark(#F6F1E9,#161412);--ink:light-dark(#161412,#F6F1E9);
+  --soft:light-dark(#5b544d,#bdb5ab);--line:light-dark(rgba(22,20,18,.14),rgba(246,241,233,.16));
+  --card:light-dark(#fffdf9,#201d1a);--redtext:light-dark(#C22314,#ff6a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Noto Serif","Droid Serif",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:21px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin-top:14px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.logo{display:block;width:138px;color:var(--red);line-height:0}
+.logo svg{width:100%;height:auto}
+.links{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:15px;font-weight:500}
+.links a{text-decoration:none;padding:8px 0}.links a:hover{color:var(--redtext)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;font-size:15px;border:2px solid var(--red);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,80px);line-height:1.02}
+.hero h1 span{color:var(--redtext)}
+.hero .lead{font-size:clamp(17px,1.6vw,19px)}
+.by{margin-top:22px;font-size:15px;color:var(--soft)}.by b{color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.pic{position:relative;aspect-ratio:1/1;background:var(--red);border-radius:28px;color:#fff;overflow:hidden}
+.pic svg.sym{position:absolute;left:50%;top:52%;width:62%;transform:translate(-50%,-50%)}
+.tag{position:absolute;font-family:"Noto Serif",Georgia,serif;font-weight:700;font-size:clamp(15px,1.8vw,21px);color:#fff;white-space:nowrap}
+.t1{left:50%;top:7%;transform:translateX(-50%)}.t2{left:6%;top:24%}.t3{right:6%;top:24%}
+.pic .base{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:14px;color:rgba(255,255,255,.82)}
+@media(prefers-reduced-motion:no-preference){.sym .node{animation:pulse 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.sym .node:nth-of-type(2){animation-delay:.4s}.sym .node:nth-of-type(3){animation-delay:.8s}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+/* origen */
+.origin{background:var(--red);color:#fff}
+.origin .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.origin h2{font-size:clamp(34px,5vw,58px)}
+.origin p{font-size:18px;line-height:1.65;color:rgba(255,255,255,.92)}
+.origin p+p{margin-top:16px}
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.step{border-top:3px solid var(--red);padding-top:18px}
+.step .n{font-family:"Noto Serif",Georgia,serif;font-weight:700;font-size:44px;color:var(--redtext);line-height:1}
+.step h3{margin-top:10px}.step p{margin-top:8px;color:var(--soft)}
+/* planes */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column}
+.plan.hot{background:var(--black);color:var(--cream);border-color:var(--black)}
+:root:not([data-theme=light]) .plan.hot{border-color:var(--red)}
+.plan .name{font-weight:700;font-size:15px;color:var(--redtext)}
+.plan.hot .name{color:#ff6a55}
+.price{font-family:"Noto Serif",Georgia,serif;font-weight:700;font-size:clamp(34px,3.6vw,44px);margin-top:8px;white-space:nowrap}
+.per{font-size:14px;color:var(--soft)}.plan.hot .per{color:#bdb5ab}
+.promo{align-self:flex-start;margin-top:14px;background:var(--acid);color:var(--black);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+.plan ul{list-style:none;padding:0;margin:20px 0 24px;flex:1}
+.plan li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.plan.hot li{border-color:rgba(246,241,233,.16)}
+.plan li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--red)}
+.who{font-size:14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--red) 10%,transparent);margin-bottom:18px}
+.plan.hot .who{background:rgba(246,241,233,.08)}
+.plan .btn{width:100%}
+.plan.hot .btn.ghost{color:var(--cream);border-color:var(--cream)}
+.note{margin-top:22px;font-size:14px;color:var(--soft)}
+/* servicios extra */
+.dark{background:var(--black);color:var(--cream)}
+.dark .lead,.dark .soft{color:#bdb5ab}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.extra{border:1px solid rgba(246,241,233,.18);border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.extra h3{color:#fff}
+.rows{margin:4px 0 0;padding:0;list-style:none}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(246,241,233,.14);font-size:15px}
+.rows b{white-space:nowrap;font-family:"Noto Serif",Georgia,serif;font-size:18px;color:#fff}
+.extra small{font-size:13px;color:#bdb5ab;line-height:1.5}
+.chip{align-self:flex-start;background:var(--acid);color:var(--black);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+/* trabajos */
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px}
+.work .big{font-family:"Noto Serif",Georgia,serif;font-weight:700;font-size:clamp(40px,4.4vw,54px);color:var(--redtext);line-height:1}
+.work .k{font-size:14px;color:var(--soft);margin-top:4px}
+.work h3{margin-top:20px}.work p{margin-top:8px;color:var(--soft);font-size:15px}
+/* zonas */
+.zones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.zones span{border:1.5px solid var(--red);color:var(--redtext);border-radius:999px;padding:8px 16px;font-weight:500;font-size:15px}
+/* contacto */
+.contact{background:var(--red);color:#fff;text-align:center}
+.contact h2{font-size:clamp(36px,5.5vw,64px)}
+.contact .lead{color:rgba(255,255,255,.88);margin:16px auto 0}
+.contact .cta{justify-content:center}
+.contact .btn{background:#fff;color:var(--red);border-color:#fff}
+.contact .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.plain{margin-top:22px;font-size:15px;color:rgba(255,255,255,.88)}
+footer{background:var(--black);color:#bdb5ab;padding:28px max(5vw,18px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .logo{color:var(--cream);width:120px}
+@media(max-width:900px){.plans,.extras,.works{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .wrap,.origin .wrap{grid-template-columns:minmax(0,1fr)}.pic{max-width:460px;width:100%;justify-self:center}.links{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal"><div class="wrap">
+  <a class="logo" href="#inicio" aria-label="ZeroLab, inicio"><svg role="img" aria-label="ZeroLab" xmlns="http://www.w3.org/2000/svg" viewBox="-30 -142 702.8 202"><path d="M5.882352941176471 0.0V-7.002801120448179L58.403361344537814 -91.45658263305322H30.81232492997199Q24.2296918767507 -91.45658263305322 22.058823529411764 -87.95518207282913Q19.88795518207283 -84.45378151260505 19.327731092436974 -78.71148459383754L18.627450980392158 -71.1484593837535H8.543417366946779L9.243697478991598 -100.0H84.03361344537815V-92.85714285714286L31.372549019607845 -8.543417366946779H61.62464985994398Q67.36694677871148 -8.543417366946779 70.44817927170868 -10.57422969187675Q73.52941176470588 -12.605042016806722 74.78991596638656 -15.826330532212886Q76.05042016806723 -19.047619047619047 76.33053221288516 -22.54901960784314L77.03081232492997 -28.8515406162465H87.11484593837535L86.41456582633053 0.0Z M136.1344537815126 1.4005602240896358Q118.34733893557423 1.4005602240896358 109.10364145658264 -8.753501400560225Q99.85994397759103 -18.907563025210084 99.85994397759103 -37.11484593837535Q99.85994397759103 -56.86274509803922 108.96358543417367 -66.87675070028011Q118.0672268907563 -76.89075630252101 134.59383753501402 -76.89075630252101Q149.85994397759103 -76.89075630252101 158.61344537815125 -68.34733893557423Q167.36694677871148 -59.80392156862745 167.36694677871148 -43.13725490196079V-35.99439775910364H121.42857142857142Q121.84873949579831 -21.988795518207283 126.68067226890756 -15.546218487394958Q131.5126050420168 -9.103641456582633 140.19607843137254 -9.103641456582633Q147.47899159663865 -9.103641456582633 152.52100840336135 -12.394957983193278Q157.56302521008405 -15.686274509803923 159.9439775910364 -20.448179271708685Q163.72549019607843 -18.34733893557423 163.72549019607843 -13.585434173669467Q163.72549019607843 -7.563025210084033 157.00280112044817 -3.0812324929971986Q150.28011204481794 1.4005602240896358 136.1344537815126 1.4005602240896358ZM145.93837535014006 -44.957983193277315Q145.93837535014006 -55.74229691876751 143.4173669467787 -61.76470588235294Q140.89635854341736 -67.78711484593838 134.87394957983193 -67.78711484593838Q128.99159663865547 -67.78711484593838 125.49019607843138 -61.97478991596638Q121.98879551820728 -56.1624649859944 121.70868347338936 -44.957983193277315Z M176.05042016806723 0.0V-7.42296918767507H176.47058823529414Q181.2324929971989 -7.42296918767507 184.24369747899163 -9.173669467787114Q187.25490196078434 -10.92436974789916 187.25490196078434 -17.50700280112045V-58.12324929971989Q187.25490196078434 -64.28571428571429 184.52380952380955 -65.96638655462185Q181.79271708683476 -67.6470588235294 177.17086834733897 -67.6470588235294H176.75070028011206V-75.07002801120449H205.0420168067227L207.843137254902 -64.14565826330532H208.5434173669468Q211.34453781512607 -70.44817927170868 215.54621848739498 -73.59943977591035Q219.7478991596639 -76.75070028011204 228.29131652661067 -76.75070028011204Q244.39775910364148 -76.75070028011204 244.39775910364148 -65.406162464986Q244.39775910364148 -58.96358543417367 239.7058823529412 -55.3921568627451Q235.0140056022409 -51.82072829131653 226.6106442577031 -51.82072829131653Q226.6106442577031 -57.563025210084035 225.21008403361344 -60.50420168067227Q223.80952380952382 -63.445378151260506 219.7478991596639 -63.445378151260506Q216.10644257703083 -63.445378151260506 213.8655462184874 -60.92436974789916Q211.624649859944 -58.403361344537814 210.50420168067228 -54.69187675070028Q209.38375350140058 -50.98039215686275 208.9635854341737 -47.19887955182073Q208.5434173669468 -43.417366946778714 208.5434173669468 -41.036414565826334V-16.80672268907563Q208.5434173669468 -10.644257703081232 211.34453781512607 -9.033613445378151Q214.14565826330534 -7.42296918767507 218.34733893557424 -7.42296918767507H222.8291316526611V0.0Z M289.21568627450984 1.4005602240896358Q272.4089635854342 1.4005602240896358 262.7450980392157 -8.333333333333334Q253.08123249299723 -18.067226890756302 253.08123249299723 -37.81512605042017Q253.08123249299723 -57.563025210084035 262.3249299719888 -67.22689075630252Q271.56862745098044 -76.89075630252101 289.6358543417367 -76.89075630252101Q306.44257703081234 -76.89075630252101 316.10644257703086 -67.22689075630252Q325.7703081232493 -57.563025210084035 325.7703081232493 -37.81512605042017Q325.7703081232493 -18.067226890756302 316.45658263305324 -8.333333333333334Q307.14285714285717 1.4005602240896358 289.21568627450984 1.4005602240896358ZM289.4957983193278 -7.42296918767507Q297.61904761904765 -7.42296918767507 300.8403361344538 -15.196078431372548Q304.06162464986 -22.969187675070028 304.06162464986 -37.81512605042017Q304.06162464986 -52.801120448179276 300.7703081232494 -60.36414565826331Q297.4789915966387 -67.92717086834735 289.35574229691883 -67.92717086834735Q281.2324929971989 -67.92717086834735 278.0112044817928 -60.36414565826331Q274.7899159663866 -52.801120448179276 274.7899159663866 -37.81512605042017Q274.7899159663866 -22.969187675070028 278.0812324929973 -15.196078431372548Q281.3725490196079 -7.42296918767507 289.4957983193278 -7.42296918767507Z M336.2745098039216 0.0V-7.42296918767507H342.15686274509807Q345.23809523809524 -7.42296918767507 347.2689075630252 -8.96358543417367Q349.2997198879552 -10.504201680672269 349.2997198879552 -16.526610644257705V-83.4733893557423Q349.2997198879552 -89.49579831932773 347.2689075630252 -91.03641456582633Q345.23809523809524 -92.57703081232494 342.15686274509807 -92.57703081232494H336.2745098039216V-100.0H384.593837535014V-92.57703081232494H378.71148459383755Q375.7703081232493 -92.57703081232494 373.66946778711485 -91.1064425770308Q371.56862745098044 -89.63585434173669 371.56862745098044 -84.03361344537815V-8.543417366946779H397.61904761904765Q402.52100840336135 -8.543417366946779 405.25210084033614 -11.69467787114846Q407.98319327731093 -14.84593837535014 409.24369747899163 -20.72829131652661L411.48459383753504 -31.23249299719888H419.327731092437L418.34733893557427 0.0Z M607.5409798373727 1.4005602240896358Q599.4177305376528 1.4005602240896358 594.3056857197256 -2.030812324929972Q589.1936409017984 -5.46218487394958 586.1124084088012 -10.92436974789916H584.8519042071206L580.9303355796695 0.0H554.3196913219665V-7.42296918767507H555.3000834788293Q557.9611479045996 -7.42296918767507 560.4121282967565 -8.123249299719888Q562.8631086889133 -8.823529411764707 564.4037249354119 -10.92436974789916Q565.9443411819104 -13.025210084033613 565.9443411819104 -17.22689075630252V-89.63585434173669Q565.9443411819104 -95.65826330532214 562.6530246552998 -97.3389355742297Q559.3617081286892 -99.01960784313725 554.8799154116024 -99.01960784313725H554.3196913219665V-106.44257703081233H587.2328565880729V-82.49299719887955Q587.2328565880729 -80.3921568627451 587.092800565664 -77.24089635854341Q586.952744543255 -74.08963585434174 586.672632498437 -70.86834733893556Q586.3925204536191 -67.6470588235294 586.1124084088012 -65.54621848739495H587.092800565664Q590.1740330586612 -70.72829131652661 595.1460218541794 -73.73949579831933Q600.1180106496976 -76.75070028011204 608.1012039270084 -76.75070028011204Q621.8266941230869 -76.75070028011204 629.0395792771485 -67.43697478991596Q636.2524644312102 -58.12324929971989 636.2524644312102 -37.81512605042017Q636.2524644312102 -17.50700280112045 628.8995232547396 -8.053221288515408Q621.546582078269 1.4005602240896358 607.5409798373727 1.4005602240896358ZM601.6586268961962 -9.103641456582633Q608.6614280166443 -9.103641456582633 611.672632498437 -16.5266106442577Q614.6838369802298 -23.949579831932773 614.6838369802298 -37.95518207282913Q614.6838369802298 -52.24089635854342 611.6026044872326 -59.31372549019608Q608.5213719942353 -66.38655462184875 601.5185708737872 -66.38655462184875Q593.2552655516583 -66.38655462184875 590.2440610698657 -59.38375350140056Q587.2328565880729 -52.38095238095238 587.2328565880729 -37.81512605042017Q587.2328565880729 -23.949579831932773 590.2440610698657 -16.5266106442577Q593.2552655516583 -9.103641456582633 601.6586268961962 -9.103641456582633Z" fill="currentColor"/><g transform="translate(488.94,0) scale(0.9103)" stroke="currentColor" fill="none" stroke-linejoin="round"><line x1="0.00" y1="0.00" x2="0.00" y2="-76.00" stroke-width="12.5" stroke-linecap="round"/><circle cx="0.00" cy="-92.00" r="16.00" fill="none" stroke-width="12.5"/><line x1="0.00" y1="0.00" x2="-37.56" y2="-48.07" stroke-width="12.5" stroke-linecap="round"/><circle cx="-45.56" cy="-58.31" r="13.00" fill="none" stroke-width="12.5"/><line x1="0.00" y1="0.00" x2="37.56" y2="-48.07" stroke-width="12.5" stroke-linecap="round"/><circle cx="45.56" cy="-58.31" r="13.00" fill="none" stroke-width="12.5"/></g></svg></a>
+  <div class="links"><a href="#como">Cómo trabajamos</a><a href="#planes">Planes</a><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#contacto">Contacto</a></div>
+  <a class="btn" href="https://wa.me/56968678430?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20ZeroLab" target="_blank" rel="noopener">Escríbenos</a>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+  <div>
+    <h1>Contenido que hace sentir algo <span>a quien lo ve.</span></h1>
+    <p class="lead">ZeroLab es un estudio de contenido para negocios locales. Grabamos, editamos y contamos la historia de tu local en redes, con un plan mensual claro y sin letra chica.</p>
+    <p class="by">Dirigido por <b>Pedro San Juan</b>, periodista y creador de contenido.</p>
+    <div class="cta">
+      <a class="btn" href="#planes">Ver planes</a>
+      <a class="btn ghost" href="https://wa.me/56968678430?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20ZeroLab" target="_blank" rel="noopener">Conversemos por WhatsApp</a>
+    </div>
+  </div>
+  <div class="pic" role="img" aria-label="El símbolo de ZeroLab: tres ramas que nacen de un punto. Cada una representa grabar, editar y contar.">
+    <span class="tag t1">Contamos</span><span class="tag t2">Grabamos</span><span class="tag t3">Editamos</span>
+    <svg class="sym" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-68.81 -118.25 137.62 128.50" ><g stroke="#ffffff" fill="none" stroke-linejoin="round"><line x1="0.00" y1="0.00" x2="0.00" y2="-76.00" stroke-width="12.5" stroke-linecap="round"/><circle class="node" cx="0.00" cy="-92.00" r="16.00" fill="none" stroke-width="12.5"/><line x1="0.00" y1="0.00" x2="-37.56" y2="-48.07" stroke-width="12.5" stroke-linecap="round"/><circle class="node" cx="-45.56" cy="-58.31" r="13.00" fill="none" stroke-width="12.5"/><line x1="0.00" y1="0.00" x2="37.56" y2="-48.07" stroke-width="12.5" stroke-linecap="round"/><circle class="node" cx="45.56" cy="-58.31" r="13.00" fill="none" stroke-width="12.5"/></g></svg>
+    <span class="base">Tu negocio, al centro</span>
+  </div>
+</div></header>
+
+<section class="band origin" aria-labelledby="origen"><div class="wrap">
+  <h2 id="origen">¿Por qué ZeroLab?</h2>
+  <div>
+    <p>El nombre viene de la <b>serotonina</b>, la sustancia que el cuerpo asocia con el bienestar. "Lab" es por laboratorio: probamos, medimos y ajustamos hasta dar con lo que funciona.</p>
+    <p>La idea es simple. El contenido que funciona es el que genera algo en quien lo ve: ganas de ir, de probar, de volver. Eso es lo que buscamos para tu negocio.</p>
+  </div>
+</div></section>
+
+<section class="band" id="como" aria-labelledby="como-t"><div class="wrap">
+  <h2 id="como-t">Cómo trabajamos</h2>
+  <p class="lead">Antes de cobrarte, te mostramos lo que podemos hacer por tu negocio.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Conversamos</h3><p>Nos juntamos a hablar de tu negocio: qué necesitas, cómo están tus redes y hacia dónde quieres llevarlas.</p></div>
+    <div class="step"><div class="n">2</div><h3>Te hacemos un video gratis</h3><p>Grabamos y editamos un video para tu negocio, sin costo, para que veas cómo trabajamos antes de decidir.</p></div>
+    <div class="step"><div class="n">3</div><h3>Armamos tu plan</h3><p>Grabamos en una o dos sesiones al mes. Después de cada sesión te enviamos todo para aprobar, y cada pieza llega lista para publicar el día que corresponde.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="planes" aria-labelledby="planes-t" style="padding-top:0"><div class="wrap">
+  <h2 id="planes-t">Planes mensuales</h2>
+  <p class="lead">Tres formas de tener tus redes activas, según cuánto quieras delegar. Valores por local.</p>
+  <div class="plans">
+    <article class="plan">
+      <div class="name">Esencial</div>
+      <div class="price">$130.000</div><div class="per">al mes</div>
+      <span class="promo">Primer mes $100.000</span>
+      <ul>
+        <li>Grilla de contenidos y guiones</li>
+        <li>1 o 2 sesiones de grabación al mes</li>
+        <li>4 reels editados</li>
+        <li>4 historias editadas</li>
+        <li>Lote completo para aprobar después de cada sesión</li>
+        <li>Cada pieza llega el día de publicación, con su descripción</li>
+        <li>Recordatorio de publicación y revisión mensual</li>
+      </ul>
+      <p class="who">Tú publicas y respondes mensajes.</p>
+      <a class="btn ghost" href="#contacto">Quiero este plan</a>
+    </article>
+    <article class="plan hot">
+      <div class="name">Comunidad</div>
+      <div class="price">$180.000</div><div class="per">al mes</div>
+      <ul>
+        <li>Grilla de contenidos y guiones</li>
+        <li>4 reels al mes</li>
+        <li>8 historias al mes</li>
+        <li>4 posts</li>
+        <li>Videos cortos y fotografías</li>
+        <li>Cobertura de promociones, productos y ambiente</li>
+        <li>Historias con diseño de estética unificada</li>
+      </ul>
+      <p class="who">Tú publicas y respondes mensajes.</p>
+      <a class="btn" href="#contacto">Quiero este plan</a>
+    </article>
+    <article class="plan">
+      <div class="name">Full Brand</div>
+      <div class="price">$320.000</div><div class="per">al mes</div>
+      <ul>
+        <li>Gestión completa de redes sociales</li>
+        <li>4 reels, 8 historias y 4 posts al mes</li>
+        <li>Planificación estratégica mensual</li>
+        <li>Publicación de todo el contenido</li>
+        <li>Respuesta a mensajes y comentarios</li>
+        <li>Supervisión de la estética de tu marca</li>
+        <li>Propuestas de campañas y promociones</li>
+      </ul>
+      <p class="who">Nosotros publicamos y respondemos por ti.</p>
+      <a class="btn ghost" href="#contacto">Quiero este plan</a>
+    </article>
+  </div>
+  <p class="note">Los valores no incluyen IVA.</p>
+</div></section>
+
+<section class="band dark" id="servicios" aria-labelledby="serv-t"><div class="wrap">
+  <h2 id="serv-t">Otros servicios</h2>
+  <p class="lead">Para lo que no calza en un plan mensual, o para sumarle a tu plan.</p>
+  <div class="extras">
+    <article class="extra">
+      <span class="chip">A todo Chile</span>
+      <h3>Edición de reels</h3>
+      <p class="soft">Tú grabas, nosotros editamos. Nos envías tu material y te devolvemos el reel listo para publicar.</p>
+      <ul class="rows"><li>1 reel <b>$10.000</b></li><li>Pack 4 reels <b>$36.000</b></li><li>Pack 8 reels <b>$64.000</b></li></ul>
+      <small>Reels de hasta 60 segundos. Incluye una ronda de correcciones. Entrega en 3 a 5 días hábiles.</small>
+    </article>
+    <article class="extra">
+      <h3>Gestión de Meta Ads</h3>
+      <p class="soft">Configuramos y optimizamos campañas en Facebook e Instagram para que tu local llegue a más clientes, con reporte de resultados.</p>
+      <ul class="rows"><li>Sin plan de contenido <b>$80.000</b></li><li>Con plan de contenido <b>$50.000</b></li></ul>
+      <small>Valor mensual de gestión. El presupuesto de publicidad se paga directo a Meta (recomendado desde $150.000 al mes).</small>
+    </article>
+    <article class="extra">
+      <h3>Cobertura de eventos</h3>
+      <p class="soft">Cumpleaños, matrimonios, baby showers, lanzamientos y eventos de empresa: historias en vivo, fotografías y un video resumen editado.</p>
+      <ul class="rows"><li>Desde <b>$30.000 / hora</b></li></ul>
+      <small>Valor referencial. Se ajusta según horario, lugar y entregables.</small>
+    </article>
+  </div>
+  <p class="note soft">Los valores no incluyen IVA.</p>
+</div></section>
+
+<section class="band" id="trabajos" aria-labelledby="trab-t"><div class="wrap">
+  <h2 id="trab-t">Algunos trabajos</h2>
+  <div class="works">
+    <article class="work">
+      <div class="big">+833%</div><div class="k">en interacciones, y +150% de alcance en reels</div>
+      <h3>Rana Art Tattoo</h3>
+      <p>Identidad digital para un estudio de tatuajes de personalidad directa, oscura y metalera. De ahí nació "me dejai loco", la frase que se volvió su sello.</p>
+    </article>
+    <article class="work">
+      <div class="big">In-Edit</div><div class="k">nominado a mejor cortometraje nacional 2025</div>
+      <h3>808: Detrás de los Hits</h3>
+      <p>Documental sobre el rol del productor musical en el auge de la música urbana chilena. Proyectado en la Cineteca Nacional.</p>
+    </article>
+    <article class="work">
+      <div class="big">Drop 01</div><div class="k">sesión fotográfica de colección</div>
+      <h3>SN</h3>
+      <p>Fotografía para el primer drop de polerones de la marca, pensada para redes y material promocional.</p>
+    </article>
+  </div>
+  <h3 style="margin-top:56px">Dónde trabajamos</h3>
+  <div class="zones"><span>Viña del Mar</span><span>Reñaca</span><span>Concón</span><span>Valparaíso</span><span>Quilpué</span><span>Quillota</span><span>Santiago</span></div>
+</div></section>
+
+<section class="band contact" id="contacto" aria-labelledby="cont-t"><div class="wrap">
+  <h2 id="cont-t">Conversemos de tu negocio</h2>
+  <p class="lead">Cuéntanos de tu local y te proponemos un plan. La primera conversación y la muestra no tienen costo.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/56968678430?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20ZeroLab" target="_blank" rel="noopener">WhatsApp +56 9 6867 8430</a>
+    <a class="btn ghost" href="https://www.instagram.com/zerolabcl/" target="_blank" rel="noopener">Instagram @zerolabcl</a>
+  </div>
+  <p class="plain">Correo: <a href="mailto:Psanjuanriveros@gmail.com">Psanjuanriveros@gmail.com</a></p>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="logo"><svg role="img" aria-label="ZeroLab" xmlns="http://www.w3.org/2000/svg" viewBox="-30 -142 702.8 202"><path d="M5.882352941176471 0.0V-7.002801120448179L58.403361344537814 -91.45658263305322H30.81232492997199Q24.2296918767507 -91.45658263305322 22.058823529411764 -87.95518207282913Q19.88795518207283 -84.45378151260505 19.327731092436974 -78.71148459383754L18.627450980392158 -71.1484593837535H8.543417366946779L9.243697478991598 -100.0H84.03361344537815V-92.85714285714286L31.372549019607845 -8.543417366946779H61.62464985994398Q67.36694677871148 -8.543417366946779 70.44817927170868 -10.57422969187675Q73.52941176470588 -12.605042016806722 74.78991596638656 -15.826330532212886Q76.05042016806723 -19.047619047619047 76.33053221288516 -22.54901960784314L77.03081232492997 -28.8515406162465H87.11484593837535L86.41456582633053 0.0Z M136.1344537815126 1.4005602240896358Q118.34733893557423 1.4005602240896358 109.10364145658264 -8.753501400560225Q99.85994397759103 -18.907563025210084 99.85994397759103 -37.11484593837535Q99.85994397759103 -56.86274509803922 108.96358543417367 -66.87675070028011Q118.0672268907563 -76.89075630252101 134.59383753501402 -76.89075630252101Q149.85994397759103 -76.89075630252101 158.61344537815125 -68.34733893557423Q167.36694677871148 -59.80392156862745 167.36694677871148 -43.13725490196079V-35.99439775910364H121.42857142857142Q121.84873949579831 -21.988795518207283 126.68067226890756 -15.546218487394958Q131.5126050420168 -9.103641456582633 140.19607843137254 -9.103641456582633Q147.47899159663865 -9.103641456582633 152.52100840336135 -12.394957983193278Q157.56302521008405 -15.686274509803923 159.9439775910364 -20.448179271708685Q163.72549019607843 -18.34733893557423 163.72549019607843 -13.585434173669467Q163.72549019607843 -7.563025210084033 157.00280112044817 -3.0812324929971986Q150.28011204481794 1.4005602240896358 136.1344537815126 1.4005602240896358ZM145.93837535014006 -44.957983193277315Q145.93837535014006 -55.74229691876751 143.4173669467787 -61.76470588235294Q140.89635854341736 -67.78711484593838 134.87394957983193 -67.78711484593838Q128.99159663865547 -67.78711484593838 125.49019607843138 -61.97478991596638Q121.98879551820728 -56.1624649859944 121.70868347338936 -44.957983193277315Z M176.05042016806723 0.0V-7.42296918767507H176.47058823529414Q181.2324929971989 -7.42296918767507 184.24369747899163 -9.173669467787114Q187.25490196078434 -10.92436974789916 187.25490196078434 -17.50700280112045V-58.12324929971989Q187.25490196078434 -64.28571428571429 184.52380952380955 -65.96638655462185Q181.79271708683476 -67.6470588235294 177.17086834733897 -67.6470588235294H176.75070028011206V-75.07002801120449H205.0420168067227L207.843137254902 -64.14565826330532H208.5434173669468Q211.34453781512607 -70.44817927170868 215.54621848739498 -73.59943977591035Q219.7478991596639 -76.75070028011204 228.29131652661067 -76.75070028011204Q244.39775910364148 -76.75070028011204 244.39775910364148 -65.406162464986Q244.39775910364148 -58.96358543417367 239.7058823529412 -55.3921568627451Q235.0140056022409 -51.82072829131653 226.6106442577031 -51.82072829131653Q226.6106442577031 -57.563025210084035 225.21008403361344 -60.50420168067227Q223.80952380952382 -63.445378151260506 219.7478991596639 -63.445378151260506Q216.10644257703083 -63.445378151260506 213.8655462184874 -60.92436974789916Q211.624649859944 -58.403361344537814 210.50420168067228 -54.69187675070028Q209.38375350140058 -50.98039215686275 208.9635854341737 -47.19887955182073Q208.5434173669468 -43.417366946778714 208.5434173669468 -41.036414565826334V-16.80672268907563Q208.5434173669468 -10.644257703081232 211.34453781512607 -9.033613445378151Q214.14565826330534 -7.42296918767507 218.34733893557424 -7.42296918767507H222.8291316526611V0.0Z M289.21568627450984 1.4005602240896358Q272.4089635854342 1.4005602240896358 262.7450980392157 -8.333333333333334Q253.08123249299723 -18.067226890756302 253.08123249299723 -37.81512605042017Q253.08123249299723 -57.563025210084035 262.3249299719888 -67.22689075630252Q271.56862745098044 -76.89075630252101 289.6358543417367 -76.89075630252101Q306.44257703081234 -76.89075630252101 316.10644257703086 -67.22689075630252Q325.7703081232493 -57.563025210084035 325.7703081232493 -37.81512605042017Q325.7703081232493 -18.067226890756302 316.45658263305324 -8.333333333333334Q307.14285714285717 1.4005602240896358 289.21568627450984 1.4005602240896358ZM289.4957983193278 -7.42296918767507Q297.61904761904765 -7.42296918767507 300.8403361344538 -15.196078431372548Q304.06162464986 -22.969187675070028 304.06162464986 -37.81512605042017Q304.06162464986 -52.801120448179276 300.7703081232494 -60.36414565826331Q297.4789915966387 -67.92717086834735 289.35574229691883 -67.92717086834735Q281.2324929971989 -67.92717086834735 278.0112044817928 -60.36414565826331Q274.7899159663866 -52.801120448179276 274.7899159663866 -37.81512605042017Q274.7899159663866 -22.969187675070028 278.0812324929973 -15.196078431372548Q281.3725490196079 -7.42296918767507 289.4957983193278 -7.42296918767507Z M336.2745098039216 0.0V-7.42296918767507H342.15686274509807Q345.23809523809524 -7.42296918767507 347.2689075630252 -8.96358543417367Q349.2997198879552 -10.504201680672269 349.2997198879552 -16.526610644257705V-83.4733893557423Q349.2997198879552 -89.49579831932773 347.2689075630252 -91.03641456582633Q345.23809523809524 -92.57703081232494 342.15686274509807 -92.57703081232494H336.2745098039216V-100.0H384.593837535014V-92.57703081232494H378.71148459383755Q375.7703081232493 -92.57703081232494 373.66946778711485 -91.1064425770308Q371.56862745098044 -89.63585434173669 371.56862745098044 -84.03361344537815V-8.543417366946779H397.61904761904765Q402.52100840336135 -8.543417366946779 405.25210084033614 -11.69467787114846Q407.98319327731093 -14.84593837535014 409.24369747899163 -20.72829131652661L411.48459383753504 -31.23249299719888H419.327731092437L418.34733893557427 0.0Z M607.5409798373727 1.4005602240896358Q599.4177305376528 1.4005602240896358 594.3056857197256 -2.030812324929972Q589.1936409017984 -5.46218487394958 586.1124084088012 -10.92436974789916H584.8519042071206L580.9303355796695 0.0H554.3196913219665V-7.42296918767507H555.3000834788293Q557.9611479045996 -7.42296918767507 560.4121282967565 -8.123249299719888Q562.8631086889133 -8.823529411764707 564.4037249354119 -10.92436974789916Q565.9443411819104 -13.025210084033613 565.9443411819104 -17.22689075630252V-89.63585434173669Q565.9443411819104 -95.65826330532214 562.6530246552998 -97.3389355742297Q559.3617081286892 -99.01960784313725 554.8799154116024 -99.01960784313725H554.3196913219665V-106.44257703081233H587.2328565880729V-82.49299719887955Q587.2328565880729 -80.3921568627451 587.092800565664 -77.24089635854341Q586.952744543255 -74.08963585434174 586.672632498437 -70.86834733893556Q586.3925204536191 -67.6470588235294 586.1124084088012 -65.54621848739495H587.092800565664Q590.1740330586612 -70.72829131652661 595.1460218541794 -73.73949579831933Q600.1180106496976 -76.75070028011204 608.1012039270084 -76.75070028011204Q621.8266941230869 -76.75070028011204 629.0395792771485 -67.43697478991596Q636.2524644312102 -58.12324929971989 636.2524644312102 -37.81512605042017Q636.2524644312102 -17.50700280112045 628.8995232547396 -8.053221288515408Q621.546582078269 1.4005602240896358 607.5409798373727 1.4005602240896358ZM601.6586268961962 -9.103641456582633Q608.6614280166443 -9.103641456582633 611.672632498437 -16.5266106442577Q614.6838369802298 -23.949579831932773 614.6838369802298 -37.95518207282913Q614.6838369802298 -52.24089635854342 611.6026044872326 -59.31372549019608Q608.5213719942353 -66.38655462184875 601.5185708737872 -66.38655462184875Q593.2552655516583 -66.38655462184875 590.2440610698657 -59.38375350140056Q587.2328565880729 -52.38095238095238 587.2328565880729 -37.81512605042017Q587.2328565880729 -23.949579831932773 590.2440610698657 -16.5266106442577Q593.2552655516583 -9.103641456582633 601.6586268961962 -9.103641456582633Z" fill="currentColor"/><g transform="translate(488.94,0) scale(0.9103)" stroke="currentColor" fill="none" stroke-linejoin="round"><line x1="0.00" y1="0.00" x2="0.00" y2="-76.00" stroke-width="12.5" stroke-linecap="round"/><circle cx="0.00" cy="-92.00" r="16.00" fill="none" stroke-width="12.5"/><line x1="0.00" y1="0.00" x2="-37.56" y2="-48.07" stroke-width="12.5" stroke-linecap="round"/><circle cx="-45.56" cy="-58.31" r="13.00" fill="none" stroke-width="12.5"/><line x1="0.00" y1="0.00" x2="37.56" y2="-48.07" stroke-width="12.5" stroke-linecap="round"/><circle cx="45.56" cy="-58.31" r="13.00" fill="none" stroke-width="12.5"/></g></svg></span>
+  <span>ZeroLab · Estudio de contenido digital · Región de Valparaíso</span>
+</div></footer>
+
+</body>
+</html>
